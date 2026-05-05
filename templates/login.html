@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Face Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <section class="auth-panel">
+            <p class="eyebrow">Admin Portal</p>
+            <h1>Face Recognition Attendance</h1>
+            <p class="muted">Log in to manage students, train the model, and view attendance.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-stack">
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" class="form-card">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="admin" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="admin123" required>
+
+                <button type="submit" class="primary-btn">Log In</button>
+            </form>
+
+            <p class="hint">Default login: <strong>admin</strong> / <strong>admin123</strong></p>
+        </section>
+    </main>
+</body>
+</html>

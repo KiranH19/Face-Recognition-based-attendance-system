@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance | Face Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="topbar">
+        <a class="brand" href="{{ url_for('dashboard') }}">Face Attendance</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation">☰</button>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('add_student') }}">Add Student</a>
+            <a href="{{ url_for('students') }}">Students</a>
+            <a href="{{ url_for('attendance') }}">Attendance</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container narrow">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="page-head">
+            <div>
+                <p class="eyebrow">Recognition</p>
+                <h1>Mark Attendance</h1>
+            </div>
+        </section>
+
+        <form method="POST" class="panel form-grid" id="attendanceForm" data-requires-attendance-capture="true">
+            <div class="camera-section full-row">
+                <div class="camera-head">
+                    <div>
+                        <label>Attendance Camera</label>
+                        <p class="hint">Start the camera, keep the face centered, then capture samples for recognition.</p>
+                    </div>
+                    <span class="sample-count" id="attendanceSampleCount">0 / 15</span>
+                </div>
+                <div class="camera-box">
+                    <video id="attendancePreview" autoplay playsinline muted></video>
+                    <canvas id="attendanceCanvas" width="480" height="360" hidden></canvas>
+                    <div class="camera-placeholder" id="attendancePlaceholder">Camera preview appears here</div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="secondary-btn" id="startAttendanceCameraBtn">Start Camera</button>
+                    <button type="button" class="secondary-btn" id="captureAttendanceBtn" disabled>Capture Samples</button>
+                </div>
+                <input type="hidden" id="attendanceImages" name="attendance_images">
+            </div>
+
+            <div class="form-actions">
+                <a class="secondary-btn" href="{{ url_for('attendance') }}">Cancel</a>
+                <button type="submit" class="primary-btn">Recognize and Mark</button>
+            </div>
+            <p class="hint full-row">Attendance is marked once per student per day. Train the model after adding students before using this page.</p>
+        </form>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

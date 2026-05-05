@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student | Face Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="topbar">
+        <a class="brand" href="{{ url_for('dashboard') }}">Face Attendance</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation">☰</button>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('add_student') }}">Add Student</a>
+            <a href="{{ url_for('students') }}">Students</a>
+            <a href="{{ url_for('attendance') }}">Attendance</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container narrow">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="page-head">
+            <div>
+                <p class="eyebrow">Registration</p>
+                <h1>Add Student</h1>
+            </div>
+        </section>
+
+        <form method="POST" class="panel form-grid" id="studentForm" data-requires-face-capture="true">
+            <div>
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div>
+                <label for="roll_number">USN / Roll Number</label>
+                <input type="text" id="roll_number" name="roll_number" required>
+            </div>
+            <div>
+                <label for="department">Department</label>
+                <input type="text" id="department" name="department" required>
+            </div>
+            <div>
+                <label for="semester">Semester</label>
+                <input type="text" id="semester" name="semester" required>
+            </div>
+
+            <div class="camera-section full-row">
+                <div class="camera-head">
+                    <div>
+                        <label>Face Capture</label>
+                        <p class="hint">Allow camera access, face the camera, then capture samples before saving.</p>
+                    </div>
+                    <span class="sample-count" id="sampleCount">0 / 30</span>
+                </div>
+                <div class="camera-box">
+                    <video id="cameraPreview" autoplay playsinline muted></video>
+                    <canvas id="captureCanvas" width="480" height="360" hidden></canvas>
+                    <div class="camera-placeholder" id="cameraPlaceholder">Camera preview appears here</div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="secondary-btn" id="startCameraBtn">Start Camera</button>
+                    <button type="button" class="secondary-btn" id="captureFacesBtn" disabled>Capture Samples</button>
+                </div>
+                <input type="hidden" id="faceImages" name="face_images">
+            </div>
+
+            <div class="form-actions">
+                <a class="secondary-btn" href="{{ url_for('students') }}">Cancel</a>
+                <button type="submit" class="primary-btn">Save Student</button>
+            </div>
+            <p class="hint full-row">The backend checks each captured image and saves only usable face crops for training.</p>
+        </form>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

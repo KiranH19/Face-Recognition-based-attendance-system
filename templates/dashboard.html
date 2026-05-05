@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Face Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="topbar">
+        <a class="brand" href="{{ url_for('dashboard') }}">Face Attendance</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation">☰</button>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('add_student') }}">Add Student</a>
+            <a href="{{ url_for('students') }}">Students</a>
+            <a href="{{ url_for('attendance') }}">Attendance</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if error_message %}
+            <div class="flash error">{{ error_message }}</div>
+        {% endif %}
+
+        <section class="page-head">
+            <div>
+                <p class="eyebrow">Welcome {{ current_user }}</p>
+                <h1>Attendance Dashboard</h1>
+            </div>
+            <div class="actions">
+                <a class="secondary-btn" href="{{ url_for('train') }}">Train Model</a>
+                <a class="primary-btn" href="{{ url_for('mark_attendance_route') }}">Mark Attendance</a>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total Students</span>
+                <strong>{{ total_students }}</strong>
+            </article>
+            <article class="stat-card">
+                <span>Present Today</span>
+                <strong>{{ today_present }}</strong>
+            </article>
+            <article class="stat-card">
+                <span>Total Records</span>
+                <strong>{{ total_attendance }}</strong>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="section-title">
+                <h2>Recent Attendance</h2>
+                <a href="{{ url_for('attendance') }}">View all</a>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll Number</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in recent_attendance %}
+                            <tr>
+                                <td>{{ row.name }}</td>
+                                <td>{{ row.roll_number }}</td>
+                                <td>{{ row.attendance_date }}</td>
+                                <td>{{ row.attendance_time }}</td>
+                                <td><span class="status">{{ row.status }}</span></td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="5" class="empty">No attendance records yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
